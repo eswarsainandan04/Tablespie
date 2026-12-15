@@ -117,7 +117,7 @@ flowchart TD
 - **Node.js 20+** and `npm`
 - **MySQL** server (local or managed)
 - Vision-Language Model API credentials (`BASE_URL`, `API_KEY`, `VLM_MODEL`)
-- ONNX model file present at `backend/storage/models/pp_doclayout_plus_L.onnx`
+- ONNX model file downloaded from the [v1.0.0 Release](https://github.com/eswarsainandan04/Tablespie/releases/tag/v1.0.0) into `backend/storage/models/pp_doclayout_plus_L.onnx`
 
 ### Step 1: Run the Backend (`FastAPI`)
 
@@ -143,7 +143,7 @@ flowchart TD
    ACCESS_TOKEN_EXPIRE_MINUTES=60
    REFRESH_TOKEN_EXPIRE_DAYS=7
 
-   ONNX_MODEL_PATH=backend/storage/models/pp_doclayout_plus_L.onnx
+   ONNX_MODEL_PATH=storage/models/pp_doclayout_plus_L.onnx
    ONNX_INPUT_SIZE=800
    TABLE_CLASS_ID=2
    DEFAULT_THRESHOLD=0.5

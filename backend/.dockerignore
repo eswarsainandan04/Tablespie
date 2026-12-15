@@ -11,7 +11,8 @@ __pycache__/
 venv/
 env/
 
-# Local SQLite/test artifacts (keep storage/models/)
+# Local SQLite/test/model artifacts (ONNX weights are downloaded from GitHub Releases in Dockerfile)
+storage/models/*.onnx
 storage/database.db
 storage/sqlite3.exe
 storage/temp/

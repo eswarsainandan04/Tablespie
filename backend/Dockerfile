@@ -26,11 +26,13 @@ RUN python -m venv "${VIRTUAL_ENV}" \
 COPY requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy backend source code, ONNX model, and VLM prompt instructions
-COPY . .
+# Download PP-DocLayout-L ONNX model weights from GitHub Release asset (cached layer)
+ARG ONNX_MODEL_URL=https://github.com/eswarsainandan04/Tablespie/releases/download/v1.0.0/pp_doclayout_plus_L.onnx
+RUN mkdir -p /app/orchestrator/tokens /app/storage/models \
+    && python -c "import os, urllib.request; url = os.environ['ONNX_MODEL_URL']; dest = '/app/storage/models/pp_doclayout_plus_L.onnx'; urllib.request.urlretrieve(url, dest); size = os.path.getsize(dest); assert size > 1000000, f'Downloaded ONNX file too small: {size}'"
 
-# Ensure runtime directories exist for logs and optional storage
-RUN mkdir -p /app/orchestrator/tokens /app/storage/models
+# Copy backend source code and VLM prompt instructions
+COPY . .
 
 # Run as non-root user
 RUN adduser --disabled-password --gecos "" appuser \
