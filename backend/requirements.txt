@@ -1,0 +1,22 @@
+# Web framework & ASGI server
+fastapi==0.134.0
+uvicorn==0.41.0
+pydantic==2.14.4
+email-validator==2.3.0
+python-multipart==0.0.22
+python-dotenv==1.2.3
+
+# Database & authentication
+PyMySQL==1.2.0
+cryptography==43.0.0
+bcrypt==5.0.0
+PyJWT==2.10.1
+
+# Orchestrator, VLM client, & document processing
+requests==2.34.2
+langchain-core==1.6.1
+numpy==2.3.5
+pillow==13.0.0
+pypdfium2==4.30.0
+onnxruntime==1.26.0
+beautifulsoup4==4.12.3

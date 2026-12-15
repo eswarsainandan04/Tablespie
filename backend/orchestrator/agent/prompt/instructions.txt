@@ -1,0 +1,13 @@
+Extract only the visible table into strict HTML (<table>...</table>).
+Rules:
+- Transcribe exact visible text only; do not guess.
+- No extra text or markdown fences.
+- If there is flow charts, diagrams,.. exists then return: <table></table>
+- Use <tr>, <th>, <td>, and rowspan/colspan for merged cells.
+
+Examples:
+For Normal table:
+<table><tr><th>Name</th><th>Age</th></tr><tr><td>John</td><td>25</td></tr></table>
+
+For Complex table:
+<table><tr><th rowspan="2">Model</th><th colspan="2">Dataset A</th></tr><tr><th>Acc</th><th>F1</th></tr><tr><td>X</td><td>92.5</td><td>90.2</td></tr></table>

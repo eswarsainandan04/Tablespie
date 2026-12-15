@@ -1,0 +1,42 @@
+# Environment files (keep .env.example templates tracked)
+.env
+.env.*
+!.env.example
+
+# Node / Next.js
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+**/out/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Model binaries & local DB/runtime artifacts
+backend/storage/models/pp_doclayout_plus_L.onnx
+*.onnx
+backend/storage/database.db
+backend/storage/sqlite3.exe
+backend/orchestrator/tokens/*.log
+backend/orchestrator/tokens/*.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

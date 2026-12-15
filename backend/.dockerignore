@@ -1,0 +1,28 @@
+# Secrets & local environment files
+.env
+.env.*
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Local SQLite/test artifacts (keep storage/models/)
+storage/database.db
+storage/sqlite3.exe
+storage/temp/
+test/
+
+# Runtime VLM logs (generated at runtime)
+orchestrator/tokens/*.log
+orchestrator/tokens/*.csv
+
+# Git & editor files
+.git/
+.gitignore
+.vscode/
+.idea/

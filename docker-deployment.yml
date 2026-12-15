@@ -1,0 +1,79 @@
+# ==============================================================================
+# Tablespie Full-Stack Deployment Configuration (Docker Compose + Railway/Vercel)
+# ==============================================================================
+# Local / container orchestration:
+#   docker compose -f docker-deployment.yml up --build
+#
+# Cloud deployment split:
+#   1. Backend on Railway -> Set Root Directory to `backend/` (uses `backend/Dockerfile`).
+#      Configure Railway environment variables matching `backend/.env`:
+#      API_KEY, BASE_URL, VLM_MODEL, DATABASE_URL, JWT_SECRET_KEY, JWT_ALGORITHM,
+#      ACCESS_TOKEN_EXPIRE_MINUTES, REFRESH_TOKEN_EXPIRE_DAYS, DEFAULT_THRESHOLD,
+#      ONNX_MODEL_PATH=/app/storage/models/pp_doclayout_plus_L.onnx,
+#      ONNX_INPUT_SIZE, TABLE_CLASS_ID, ORT_PROVIDERS, ORT_ENABLE_CPU_MEM_ARENA,
+#      ORT_ENABLE_MEM_PATTERN, ORT_INTRA_OP_NUM_THREADS, ORT_INTER_OP_NUM_THREADS,
+#      NMS_IOU_THRESHOLD, NMS_CONTAINMENT_THRESHOLD
+#   2. Frontend on Vercel -> Set Root Directory to `frontend/` (Next.js preset,
+#      or deploy containerized via `frontend/Dockerfile`).
+#      Configure Vercel environment variable:
+#      NEXT_PUBLIC_BACKEND_BASE_URL=https://<your-railway-backend-domain>
+# ==============================================================================
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: tablespie-backend:latest
+    container_name: tablespie-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      PORT: "8000"
+      ONNX_MODEL_PATH: /app/storage/models/pp_doclayout_plus_L.onnx
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.getenv(\"PORT\", \"8000\")}/health', timeout=5)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - tablespie-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_BACKEND_BASE_URL: ${NEXT_PUBLIC_BACKEND_BASE_URL:-http://localhost:8000}
+    image: tablespie-frontend:latest
+    container_name: tablespie-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    env_file:
+      - path: ./frontend/.env.local
+        required: false
+    environment:
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_BACKEND_BASE_URL: ${NEXT_PUBLIC_BACKEND_BASE_URL:-http://localhost:8000}
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - tablespie-net
+
+networks:
+  tablespie-net:
+    driver: bridge
