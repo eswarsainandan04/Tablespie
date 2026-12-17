@@ -81,6 +81,7 @@ Tablespie solves these with a smart two-step vision pipeline and stateless file 
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain" />
   <img src="https://img.shields.io/badge/ONNX_Runtime-005CED?style=for-the-badge&logo=onnx&logoColor=white" alt="ONNX Runtime" />
+  <img src="https://img.shields.io/badge/z--ai%2Fglm--5.3--flash-2D2D2D?style=for-the-badge&logo=zdotai&logoColor=white" alt="Z.ai glm-5.3-flash" />
   <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
   <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -98,7 +99,7 @@ Tablespie solves these with a smart two-step vision pipeline and stateless file 
 | :--- | :--- |
 | **Frontend** | Next.js, React, TypeScript, Tailwind CSS, Lucide Icons, Chart.js (`react-chartjs-2`) |
 | **Backend API & Auth** | Python, FastAPI, Uvicorn, Pydantic, PyJWT, bcrypt, Cryptography |
-| **AI & Orchestration** | LangChain Core (`RunnableLambda`, `RunnableBranch`), ONNX Runtime (`pp_doclayout_plus_L.onnx`), `pypdfium2`, Pillow, NumPy, BeautifulSoup4, Vision-Language Model API |
+| **AI & Orchestration** | LangChain Core (`RunnableLambda`, `RunnableBranch`), ONNX Runtime (`pp_doclayout_plus_L.onnx`), Z.ai VLM (`z-ai/glm-5.3-flash`), `pypdfium2`, Pillow, NumPy, BeautifulSoup4 |
 | **Database & Cloud** | MySQL (`PyMySQL`), Docker, AWS EC2 + Nginx + systemd, Railway, Vercel |
 
 ### System Architecture
@@ -120,7 +121,7 @@ flowchart LR
         LCEL["LangChain Runnable Pipeline"]
         PDF["pypdfium2 + Pillow"]
         ONNX["ONNX Runtime (pp_doclayout_plus_L.onnx)"]
-        VLM["Table Extractor Agent (VLM API)"]
+        VLM["Table Extractor Agent (z-ai/glm-5.3-flash)"]
         BS4["BeautifulSoup4 Validator"]
     end
 
