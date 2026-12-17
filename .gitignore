@@ -35,7 +35,8 @@ backend/storage/sqlite3.exe
 backend/orchestrator/tokens/*.log
 backend/orchestrator/tokens/*.csv
 
-# OS / Editor
+# OS / Editor / Scratch
+scratch/
 .DS_Store
 Thumbs.db
 .vscode/

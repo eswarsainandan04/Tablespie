@@ -644,16 +644,16 @@ export default function Dashboard() {
                     Developed by T. Eswar Sai Nandan
                   </p>
                   <a
-                    href="mailto:eswarsainandan@gmail.com"
+                    href="mailto:eswarsainandan04@gmail.com"
                     className="text-slate-600 transition hover:text-slate-950 hover:underline"
                   >
-                    eswarsainandan@gmail.com
+                    eswarsainandan04@gmail.com
                   </a>
                 </div>
 
                 <div className="flex items-center gap-2.5">
                   <a
-                    href="https://www.linkedin.com"
+                    href="https://www.linkedin.com/in/tummapala-eswar-sai-nandan"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
@@ -669,7 +669,7 @@ export default function Dashboard() {
                     </svg>
                   </a>
                   <a
-                    href="https://github.com"
+                    href="https://github.com/eswarsainandan04/Tablespie"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
